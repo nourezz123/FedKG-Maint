@@ -1,0 +1,177 @@
+{
+  "groups": [
+    "model1",
+    "model2",
+    "model3",
+    "model4"
+  ],
+  "clients": [
+    "model1",
+    "model2",
+    "model3"
+  ],
+  "held_out": "model4",
+  "features": [
+    "volt",
+    "rotate",
+    "pressure",
+    "vibration",
+    "error1_last48h",
+    "error2_last48h",
+    "error3_last48h",
+    "error4_last48h",
+    "error5_last48h",
+    "hours_since_comp1",
+    "hours_since_comp2",
+    "hours_since_comp3",
+    "hours_since_comp4",
+    "age"
+  ],
+  "feature_groups": {
+    "sensors": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "errors": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "maintenance": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "age": [
+      13
+    ]
+  },
+  "window": 24,
+  "horizon": 24,
+  "err_win": 48,
+  "cap_hours_since_maint": 4320,
+  "val_start": "2015-09-01T00:00",
+  "test_start": "2015-11-01T00:00",
+  "err_ids": [
+    "error1",
+    "error2",
+    "error3",
+    "error4",
+    "error5"
+  ],
+  "comps": [
+    "comp1",
+    "comp2",
+    "comp3",
+    "comp4"
+  ],
+  "positive_rate_train": {
+    "model1": 2.880000114440918,
+    "model2": 2.630000114440918,
+    "model3": 1.7000000476837158,
+    "model4": 1.440000057220459
+  },
+  "windows": [
+    {
+      "factory": "model1",
+      "role": "FL client",
+      "split": "train",
+      "windows": 92464,
+      "positives": 2659,
+      "positive_rate_%": 2.880000114440918
+    },
+    {
+      "factory": "model1",
+      "role": "FL client",
+      "split": "val",
+      "windows": 23040,
+      "positives": 624,
+      "positive_rate_%": 2.7100000381469727
+    },
+    {
+      "factory": "model1",
+      "role": "FL client",
+      "split": "test",
+      "windows": 23152,
+      "positives": 720,
+      "positive_rate_%": 3.109999895095825
+    },
+    {
+      "factory": "model2",
+      "role": "FL client",
+      "split": "train",
+      "windows": 98243,
+      "positives": 2587,
+      "positive_rate_%": 2.630000114440918
+    },
+    {
+      "factory": "model2",
+      "role": "FL client",
+      "split": "val",
+      "windows": 24480,
+      "positives": 522,
+      "positive_rate_%": 2.130000114440918
+    },
+    {
+      "factory": "model2",
+      "role": "FL client",
+      "split": "test",
+      "windows": 24599,
+      "positives": 588,
+      "positive_rate_%": 2.390000104904175
+    },
+    {
+      "factory": "model3",
+      "role": "FL client",
+      "split": "train",
+      "windows": 202265,
+      "positives": 3432,
+      "positive_rate_%": 1.7000000476837158
+    },
+    {
+      "factory": "model3",
+      "role": "FL client",
+      "split": "val",
+      "windows": 50400,
+      "positives": 810,
+      "positive_rate_%": 1.6100000143051147
+    },
+    {
+      "factory": "model3",
+      "role": "FL client",
+      "split": "test",
+      "windows": 50645,
+      "positives": 702,
+      "positive_rate_%": 1.3899999856948853
+    },
+    {
+      "factory": "model4",
+      "role": "held-out (never trained on)",
+      "split": "train",
+      "windows": 184928,
+      "positives": 2659,
+      "positive_rate_%": 1.440000057220459
+    },
+    {
+      "factory": "model4",
+      "role": "held-out (never trained on)",
+      "split": "val",
+      "windows": 46080,
+      "positives": 696,
+      "positive_rate_%": 1.5099999904632568
+    },
+    {
+      "factory": "model4",
+      "role": "held-out (never trained on)",
+      "split": "test",
+      "windows": 46304,
+      "positives": 672,
+      "positive_rate_%": 1.4500000476837158
+    }
+  ]
+}
