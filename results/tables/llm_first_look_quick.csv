@@ -1,0 +1,3 @@
+condition,answers,parsed_%,named_a_component_%,said_unknown_%,mean_citations,correct_component_% (true alerts)
+no_kg,4,100.0,0.0,100.0,4.0,0.0
+with_kg,4,100.0,100.0,0.0,5.25,100.0

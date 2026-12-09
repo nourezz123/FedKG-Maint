@@ -1,0 +1,5 @@
+factory,role,train_engines,val_engines,train_windows,val_windows,test_engines,test_engines_padded,min_test_len_before_pad,y_train_mean,nan_in_X
+FD001,FL client,80,20,14070,3661,100,0,30,80.3,False
+FD002,FL client,208,52,37174,9045,259,6,21,81.0,False
+FD003,FL client,80,20,17507,4313,100,0,30,89.0,False
+FD004,held-out (test only),199,50,43376,10652,248,11,19,88.9,False

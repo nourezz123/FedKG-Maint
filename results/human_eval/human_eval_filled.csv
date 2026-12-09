@@ -1,0 +1,396 @@
+item,true_next_failure,failure_within_24h,available_information,explanation_A,explanation_B,A_correct,A_faithful,A_useful,B_correct,B_faithful,B_useful,preferred,rationale
+1,none,no (false alarm),"O1: The failure-prediction model raised an alert for machine 77 at 2015-11-22 22:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.7, rotate +0.1, pressure +0.3, vibration -0.1.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 2176 h, comp2 736 h, comp3 376 h, comp4 2896 h.
+O5: Machine age: 12 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 2176 h ago.
+K4: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 736 h ago.
+K5: No comp3 failure has been recorded in this factory's history.
+K6: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 2896 h ago.
+K7: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K8: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 77 within 24 hours. [O2] shows that the voltage sensor has deviated from the normal range, which is a critical parameter for the machine. [K3] suggests that comp1 failures typically occur about 1800 hours after replacement, and this machine's comp1 was replaced 2176 hours ago, making it overdue for replacement. Additionally, [K7] confirms that when comp1 fails, it is usually resolved by replacing the component, indicating that a replacement could prevent the failure.
+ACTION: Replace the component for comp1 to mitigate the risk of failure.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values for the pressure sensor (+0.3 standard deviations). Additionally, comp4 has been replaced the longest ago (2896 hours), indicating it may be nearing its end of life. [O1], [O2]
+ACTION: Replace component comp4 as soon as possible to prevent potential system failure.",3,4,3,1,3,2,A,False alarm (no failure follows). A: comp1 fits error1 and comp1 age (2176 h vs typical 1800 h); slightly overstates the +0.7 volt drift. B: picks comp4 from age alone and calls +0.3 pressure significant.
+2,comp2 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 2 at 2015-12-28 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.0, rotate -1.8, pressure -0.1, vibration +0.2.
+O3: Errors logged in the last 48 h (count): error2 x1, error3 x1.
+O4: Hours since each component was last replaced: comp1 336 h, comp2 2856 h, comp3 696 h, comp4 1416 h.
+O5: Machine age: 7 years.
+K1: In this factory, error2 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 20 times more often than in normal hours).
+K2: In this factory, error2 was logged in the 48 h before comp4 failures in 12% of the 26 comp4 failures (about 2 times more often than in normal hours).
+K3: In this factory, error3 was logged in the 48 h before comp1 failures in 14% of the 42 comp1 failures (about 3 times more often than in normal hours).
+K4: In this factory, error3 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 22 times more often than in normal hours).
+K5: In this factory, error3 was logged in the 48 h before comp4 failures in 15% of the 26 comp4 failures (about 3 times more often than in normal hours).
+K6: A drop in rotate like this is typical before comp2 failures in this factory (on average -1.5 standard deviations in the 24 h before 53 failures).
+K7: General engineering knowledge: abnormal rotation speed can indicate drive, bearing or load problems.
+K8: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 336 h ago.
+K9: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 2856 h ago.
+K10: No comp3 failure has been recorded in this factory's history.
+K11: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1416 h ago.
+K12: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K13: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.
+K14: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp2
+EXPLANATION: [O1] indicates a high probability of failure for machine 2 within 24 hours. [K4] shows that error2, which occurred 48 hours prior to the alert, was logged in 100% of the comp2 failures in this factory. Additionally, [K6] suggests that a drop in rotate speed (-1.8 standard deviations) is typical 24 hours before comp2 failures. [K8] states that comp2 was last replaced 2856 hours ago, which is longer than the typical interval (1440 hours). [K13] confirms that when comp2 fails, it is always resolved by replacement.
+ACTION: Replace the failed comp2 component to mitigate the risk of failure.","COMPONENT: comp2
+EXPLANATION: The alert was raised due to the mean sensor value for ""rotate"" deviating by -1.8 standard deviations from the factory's normal range, indicating a significant deviation that could lead to mechanical issues. Additionally, there have been errors logged in the last 48 hours, which might be related to the rotating component. Although the exact cause cannot be definitively linked without more detailed analysis, the combination of sensor anomalies and recent errors suggests comp2 as the most likely candidate for imminent failure.
+ACTION: Replace component comp2 to prevent potential mechanical failures and ensure safe operation of machine 2.",5,4,4,5,4,3,A,Both name comp2. A cites graph facts but uses a wrong fact id for error2 and says 'occurred 48 h prior'. B is correct but vague ('might be related to the rotating component').
+3,comp4 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 78 at 2015-09-02 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.3, rotate -0.4, pressure -0.0, vibration +1.7.
+O3: Errors logged in the last 48 h (count): error5 x1.
+O4: Hours since each component was last replaced: comp1 336 h, comp2 1416 h, comp3 696 h, comp4 1056 h.
+O5: Machine age: 19 years.
+K1: In this factory, error5 was logged in the 48 h before comp4 failures in 96% of the 26 comp4 failures (about 57 times more often than in normal hours).
+K2: A rise in vibration like this is typical before comp4 failures in this factory (on average +1.9 standard deviations in the 24 h before 25 failures).
+K3: General engineering knowledge: increased vibration can indicate mechanical wear or imbalance.
+K4: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 336 h ago.
+K5: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 1416 h ago.
+K6: No comp3 failure has been recorded in this factory's history.
+K7: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1056 h ago.
+K8: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high vibration reading (+1.7 standard deviations) which is significantly outside the normal range. Additionally, the error log indicates that there has been one occurrence of error5 in the last 48 hours, suggesting a potential issue that could lead to a failure. Although the mean sensor values indicate no significant deviation from the norm for other components, the high vibration reading is a clear indicator of a problem.
+ACTION: Perform a vibration analysis on component comp4 and consider replacing it if the issue persists or if the analysis confirms a mechanical fault.","COMPONENT: comp4
+EXPLANATION: [O1] indicates a high probability of failure for machine 78 within 24 hours. [O2] shows a significant increase in vibration (+1.7 standard deviations), which aligns with [K2] indicating typical behavior before comp4 failures. [K3] suggests increased vibration can indicate mechanical wear or imbalance, further supporting the likelihood of comp4 failure. [K7] also supports this, as comp4 failures are usually resolved by replacement, and this machine's comp4 was replaced 1056 hours ago.
+ACTION: Replace the faulty comp4 component to prevent potential failure and restore normal operation.",5,5,4,5,4,4,tie,Both comp4. A uses vibration +1.7 and error5 and proposes a measured action. B cites graph facts but omits error5 and attaches 'usually resolved by replacement' to the wrong fact id.
+4,comp2 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 74 at 2015-10-19 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.1, rotate -1.4, pressure -0.1, vibration +0.3.
+O3: Errors logged in the last 48 h (count): error2 x1, error3 x1.
+O4: Hours since each component was last replaced: comp1 336 h, comp2 1776 h, comp3 2136 h, comp4 1416 h.
+O5: Machine age: 4 years.
+K1: In this factory, error2 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 20 times more often than in normal hours).
+K2: In this factory, error2 was logged in the 48 h before comp4 failures in 12% of the 26 comp4 failures (about 2 times more often than in normal hours).
+K3: In this factory, error3 was logged in the 48 h before comp1 failures in 14% of the 42 comp1 failures (about 3 times more often than in normal hours).
+K4: In this factory, error3 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 22 times more often than in normal hours).
+K5: In this factory, error3 was logged in the 48 h before comp4 failures in 15% of the 26 comp4 failures (about 3 times more often than in normal hours).
+K6: A drop in rotate like this is typical before comp2 failures in this factory (on average -1.5 standard deviations in the 24 h before 53 failures).
+K7: General engineering knowledge: abnormal rotation speed can indicate drive, bearing or load problems.
+K8: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 336 h ago.
+K9: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 1776 h ago.
+K10: No comp3 failure has been recorded in this factory's history.
+K11: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1416 h ago.
+K12: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K13: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.
+K14: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp2
+EXPLANATION: [O1] indicates a high probability of failure for machine 74 within 24 hours. [K4] shows that error2, which occurred 48 hours prior to the alert, was logged in 100% of the 53 comp2 failures in this factory. This aligns with the pattern observed in the knowledge graph. [K9] confirms that comp2 failures typically occur 1776 hours after replacement, matching the current situation where comp2 was replaced 1776 hours ago. [K13] further supports the likelihood of failure as comp2 failures were resolved by replacement in 100% of cases.
+ACTION: Replace the failed comp2 component to mitigate the risk of failure.","COMPONENT: comp3
+EXPLANATION: The alert was raised due to the high negative deviation in the 'rotate' sensor value (-1.4 standard deviations) which indicates a significant deviation from the normal range. This could be indicative of mechanical issues affecting comp3. Additionally, the mean sensor value for 'vibration' (+0.3 standard deviations) suggests ongoing operational stress, further supporting the need for immediate attention.
+ACTION: Replace comp3 as it shows signs of malfunction and has not been serviced in over two years, increasing the risk of failure.",5,3,4,1,2,1,A,"A right, but says comp2 typically fails 1776 h after replacement (that is its current age; typical is 1440 h). B names comp3 (never fails here) and claims 'not serviced in over two years' (2136 h is about 89 days)."
+5,comp1 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 83 at 2015-10-12 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.5, rotate -1.8, pressure -0.3, vibration -0.1.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 696 h, comp3 336 h, comp4 1416 h.
+O5: Machine age: 18 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K4: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K5: A drop in rotate like this is typical before comp2 failures in this factory (on average -1.5 standard deviations in the 24 h before 53 failures).
+K6: General engineering knowledge: abnormal rotation speed can indicate drive, bearing or load problems.
+K7: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K8: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 696 h ago.
+K9: No comp3 failure has been recorded in this factory's history.
+K10: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1416 h ago.
+K11: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K12: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values for the pressure sensor (-0.3 standard deviations). Additionally, comp4 has been replaced the longest ago (1416 hours), indicating it may be nearing its end of life. [O1], [O2][O4]
+ACTION: Replace the faulty pressure sensor (component comp4) to prevent potential system failure.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 83 within 24 hours. [K3] shows that a rise in voltage (+1.5 standard deviations) is typical before comp1 failures, aligning with the current observation. [K11] suggests that when comp1 fails, it is usually resolved by replacing the component, indicating its critical role in preventing failure.
+ACTION: Replace comp1 as soon as possible to prevent failure based on the high probability of failure and the typical pattern observed in this factory.",1,2,1,5,4,4,B,"A wrong component, calls -0.3 pressure a significant deviation, and invents a 'pressure sensor (comp4)'. B right: volt +1.5 matches the comp1 pattern; omits error1."
+6,comp4 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 32 at 2015-09-21 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt -0.2, rotate +0.1, pressure -0.1, vibration +3.5.
+O3: Errors logged in the last 48 h (count): error5 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 336 h, comp3 336 h, comp4 2136 h.
+O5: Machine age: 15 years.
+K1: In this factory, error5 was logged in the 48 h before comp4 failures in 96% of the 26 comp4 failures (about 57 times more often than in normal hours).
+K2: A rise in vibration like this is typical before comp4 failures in this factory (on average +1.9 standard deviations in the 24 h before 25 failures).
+K3: General engineering knowledge: increased vibration can indicate mechanical wear or imbalance.
+K4: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K5: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 336 h ago.
+K6: No comp3 failure has been recorded in this factory's history.
+K7: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 2136 h ago.
+K8: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp4
+EXPLANATION: [O1] indicates a high probability of failure for machine 32 within 24 hours. [O2] shows a significant increase in vibration (+3.5 standard deviations), which aligns with [K2] indicating typical behavior before comp4 failures. [K3] suggests increased vibration could be due to mechanical wear or imbalance. Given that comp4 was replaced 2136 hours ago, [K7] predicts a failure rate of 96% within 2160 hours, matching the observed timeframe. [O4] also shows comp4 has not been replaced recently, supporting the likelihood of failure.
+ACTION: Replace comp4 to prevent failure based on historical data and current condition.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high vibration value (+3.5) observed over the last 24 hours, which significantly deviates from the factory's normal range and exceeds the standard deviation threshold. Additionally, comp4 has been replaced only 2136 hours ago, indicating it may be nearing its end of service life. The mean sensor values also show a slight increase in rotation (+0.1) and a decrease in pressure (-0.1), suggesting potential issues that could lead to failure.
+ACTION: Replace component comp4 to prevent imminent failure based on the high vibration readings and the component's recent replacement date.",5,3,4,5,4,4,tie,Both comp4. A has a garbled statistic ('96% within 2160 hours'). B over-reads +0.1 rotation and -0.1 pressure as suspicious.
+7,comp2 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 51 at 2015-09-12 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.1, rotate -1.4, pressure +0.2, vibration -0.2.
+O3: Errors logged in the last 48 h (count): error2 x1, error3 x1.
+O4: Hours since each component was last replaced: comp1 1776 h, comp2 696 h, comp3 336 h, comp4 1416 h.
+O5: Machine age: 19 years.
+K1: In this factory, error2 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 20 times more often than in normal hours).
+K2: In this factory, error2 was logged in the 48 h before comp4 failures in 12% of the 26 comp4 failures (about 2 times more often than in normal hours).
+K3: In this factory, error3 was logged in the 48 h before comp1 failures in 14% of the 42 comp1 failures (about 3 times more often than in normal hours).
+K4: In this factory, error3 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 22 times more often than in normal hours).
+K5: In this factory, error3 was logged in the 48 h before comp4 failures in 15% of the 26 comp4 failures (about 3 times more often than in normal hours).
+K6: A drop in rotate like this is typical before comp2 failures in this factory (on average -1.5 standard deviations in the 24 h before 53 failures).
+K7: General engineering knowledge: abnormal rotation speed can indicate drive, bearing or load problems.
+K8: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1776 h ago.
+K9: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 696 h ago.
+K10: No comp3 failure has been recorded in this factory's history.
+K11: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1416 h ago.
+K12: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K13: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.
+K14: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp2
+EXPLANATION: [O1] indicates a high probability of failure for machine 51 within 24 hours. [K4] shows that error2, which occurred 48 hours prior to the alert, was logged in 100% of the comp2 failures in this factory. Additionally, [K6] suggests that a drop in rotate speed (-1.5 standard deviations) is typical before comp2 failures. [K8] indicates that comp2 was last replaced 1776 hours ago, which is longer than the typical interval (1800 hours) for comp1 failures. [K13] confirms that when comp2 fails, it is usually resolved by replacement.
+ACTION: Replace the faulty comp2 component to prevent potential failure of machine 51.","COMPONENT: comp3
+EXPLANATION: The alert was raised due to the significant deviation in the 'rotate' sensor value (-1.4 standard deviations) which indicates a potential mechanical issue. Additionally, the error logs show two errors in the last 48 hours, suggesting ongoing issues that could lead to a failure. The hours since comp3 was last replaced (336 h) are relatively low compared to other components, indicating it may be nearing its end of service life.
+ACTION: Replace component comp3 to prevent imminent failure and address the current mechanical issues.",5,3,4,1,2,1,A,A right but confuses comp1 and comp2 ages (says comp2 replaced 1776 h ago; that is comp1). B names comp3 and argues that a low age (336 h) means nearing end of life.
+8,comp1 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 9 at 2015-09-14 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.2, rotate -0.1, pressure +0.0, vibration +0.1.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 336 h, comp3 1776 h, comp4 336 h.
+O5: Machine age: 7 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K4: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K5: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K6: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 336 h ago.
+K7: No comp3 failure has been recorded in this factory's history.
+K8: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 336 h ago.
+K9: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K10: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 9 within 24 hours. [K3] shows that a rise in voltage similar to this observation has been typical before comp1 failures in this factory. Given that comp1 was last replaced 1056 hours ago, it aligns with the typical failure pattern. [K9] confirms that when comp1 fails, it is usually resolved by replacement, suggesting proactive replacement could mitigate the risk.
+ACTION: Replace comp1 to prevent potential failure based on the high alert probability and its typical failure pattern.","COMPONENT: comp3
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values observed for the machine (volt +1.2, rotate -0.1, pressure +0.0, vibration +0.1). These anomalies suggest that comp3 might be failing, which could lead to a failure within 24 hours as indicated by the failure-prediction model. Additionally, comp3 has not been replaced for the longest period (1776 hours), increasing the likelihood of a failure.
+ACTION: Replace component comp3 to prevent potential system failure and ensure continued operation.",5,4,4,1,3,1,A,A right: volt +1.2 pattern for comp1; 'aligns with typical pattern' is loose (1056 h vs 1800 h). B wrong (comp3) with an unsupported inference.
+9,comp4 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 91 at 2015-10-28 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.1, rotate +0.0, pressure +0.0, vibration +1.6.
+O3: Errors logged in the last 48 h (count): error5 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 696 h, comp3 336 h, comp4 4320 h.
+O5: Machine age: 17 years.
+K1: In this factory, error5 was logged in the 48 h before comp4 failures in 96% of the 26 comp4 failures (about 57 times more often than in normal hours).
+K2: A rise in vibration like this is typical before comp4 failures in this factory (on average +1.9 standard deviations in the 24 h before 25 failures).
+K3: General engineering knowledge: increased vibration can indicate mechanical wear or imbalance.
+K4: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K5: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 696 h ago.
+K6: No comp3 failure has been recorded in this factory's history.
+K7: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 4320 h ago.
+K8: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp4
+EXPLANATION: [O1] indicates a high probability of failure for machine 91 within 24 hours. [O2] shows a significant increase in vibration (+1.6 standard deviations), which aligns with [K2] as a typical precursor to comp4 failures. [K7] confirms that comp4 failures occur approximately 2160 hours after replacement, and this machine's comp4 was replaced 4320 hours ago, indicating it is overdue for replacement. [K8] suggests that replacing comp4 resolves the issue in 96% of cases, making it a priority.
+ACTION: Replace the faulty comp4 component to prevent potential failure and restore normal operation.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high deviation in the vibration readings (+1.6 standard deviations) which is significantly higher than the other sensors. Additionally, comp4 has been replaced the longest ago (4320 hours), indicating it may be nearing its end of life. [O2][O4]
+ACTION: Replace component comp4 as soon as possible to prevent potential catastrophic failure.",5,5,5,5,5,4,A,"Both comp4 and accurate. A adds the typical age (2160 h vs 4320 h) and the 96% replacement fact, all correctly cited."
+10,comp1 in 727 h,no (false alarm),"O1: The failure-prediction model raised an alert for machine 28 at 2015-11-26 23:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.5, rotate -0.0, pressure +0.2, vibration -0.2.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1073 h, comp2 3953 h, comp3 2513 h, comp4 713 h.
+O5: Machine age: 1 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1073 h ago.
+K4: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 3953 h ago.
+K5: No comp3 failure has been recorded in this factory's history.
+K6: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 713 h ago.
+K7: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K8: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the recent error log (error1 x1) in the last 48 hours. Additionally, comp4 has been replaced only 713 hours ago, which is relatively short compared to the other components (comp1: 1073 h, comp2: 3953 h, comp3: 2513 h). These observations suggest that comp4 may be nearing its end of service life and could be the component most likely to fail.
+ACTION: Replace comp4 to prevent potential downtime and ensure continued operation of machine 28.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 28 within 24 hours. [O4] shows that comp1 has not been replaced recently (1073 hours ago), aligning with [K3] which states typical occurrence of comp1 failure 1800 hours after replacement. [O2] shows no significant deviation from normal sensor values, but [O5] suggests the machine is relatively young (1 year old). [K7] confirms that when comp1 fails, it is usually resolved by replacement, indicating a known solution.
+ACTION: Replace the component to mitigate the risk of failure based on historical data and current condition.",1,3,1,3,4,3,B,False alarm (next failure comp1 in 727 h). A is self-contradictory (recently replaced comp4 'nearing end of life'). B's comp1 fits error1; says comp1 'not replaced recently' though 1073 h is below the typical 1800 h.
+11,comp2 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 60 at 2015-09-11 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt -0.1, rotate -1.6, pressure -0.1, vibration +0.2.
+O3: Errors logged in the last 48 h (count): error2 x1, error3 x1, error4 x1.
+O4: Hours since each component was last replaced: comp1 336 h, comp2 1056 h, comp3 1056 h, comp4 696 h.
+O5: Machine age: 3 years.
+K1: In this factory, error2 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 20 times more often than in normal hours).
+K2: In this factory, error2 was logged in the 48 h before comp4 failures in 12% of the 26 comp4 failures (about 2 times more often than in normal hours).
+K3: In this factory, error3 was logged in the 48 h before comp1 failures in 14% of the 42 comp1 failures (about 3 times more often than in normal hours).
+K4: In this factory, error3 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 22 times more often than in normal hours).
+K5: In this factory, error3 was logged in the 48 h before comp4 failures in 15% of the 26 comp4 failures (about 3 times more often than in normal hours).
+K6: A drop in rotate like this is typical before comp2 failures in this factory (on average -1.5 standard deviations in the 24 h before 53 failures).
+K7: General engineering knowledge: abnormal rotation speed can indicate drive, bearing or load problems.
+K8: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 336 h ago.
+K9: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 1056 h ago.
+K10: No comp3 failure has been recorded in this factory's history.
+K11: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 696 h ago.
+K12: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K13: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.
+K14: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp2
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values for the 'rotate' parameter (-1.6 standard deviations). Additionally, there have been errors logged in the last 48 hours, which could indicate a failing component. Although the mean sensor values suggest comp2 might be the most problematic, the failure prediction model's alert is more critical.
+ACTION: Replace comp2 as it has not been replaced in over a year and its sensor readings deviate significantly from the norm, indicating potential imminent failure.","COMPONENT: comp2
+EXPLANATION: [O1] indicates a high probability of failure for machine 60 within 24 hours. [K4] shows that error3, which occurred 48 hours before, was logged in 100% of the comp2 failures in this factory, suggesting a strong correlation. [K8] further supports this by indicating that comp2 typically fails 1440 hours after replacement, and this machine's comp2 was replaced 1056 hours ago. [K13] confirms that when comp2 fails, it is always resolved by replacing the component.
+ACTION: Replace the faulty comp2 to prevent imminent failure based on the high failure rate and historical data.",5,2,3,5,4,4,B,A right but claims comp2 'not replaced in over a year' (1056 h is about 44 days) and has a muddled sentence. B right with correct error3 fact; one wrong fact id for the typical age.
+12,comp1 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 100 at 2015-09-09 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.3, rotate +0.2, pressure +0.1, vibration +0.0.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 1056 h, comp3 696 h, comp4 336 h.
+O5: Machine age: 5 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K4: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K5: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K6: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 1056 h ago.
+K7: No comp3 failure has been recorded in this factory's history.
+K8: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 336 h ago.
+K9: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K10: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp4
+EXPLANATION: [O1] Indicates a high probability of failure for machine 100 within 24 hours, which aligns with the [O2] data showing slight anomalies in sensor readings, particularly in the vibration reading (+0.0). Given that comp4 has the shortest lifespan (336 hours) among all components, it is the most likely candidate to fail first and trigger the alert.
+ACTION: Replace comp4 to prevent potential catastrophic failure of machine 100.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 100 within 24 hours. [K3] shows that a rise in voltage (+1.3 standard deviations) is typical before comp1 failures, and this condition is currently observed. [K9] suggests that when comp1 fails, it is usually resolved by replacing the component, indicating its critical role in preventing failure.
+ACTION: Replace comp1 as soon as possible to prevent failure based on the high probability of failure and the typical resolution method.",1,2,1,5,5,4,B,A wrong; reads 'hours since replacement' as 'lifespan'. B right: volt +1.3 and error1 match comp1.
+13,comp1 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 34 at 2015-11-11 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.2, rotate +0.1, pressure +0.3, vibration -0.2.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 336 h, comp3 1416 h, comp4 1776 h.
+O5: Machine age: 10 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K4: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K5: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K6: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 336 h ago.
+K7: No comp3 failure has been recorded in this factory's history.
+K8: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1776 h ago.
+K9: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K10: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp3
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values observed for the pressure sensor (+0.3 standard deviations). Additionally, comp3 has not been replaced for the longest period (1416 hours), indicating it may be nearing its end of life. [O1], [O2][O3]
+ACTION: Replace component comp3 as soon as possible to prevent potential system failure.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 34 within 24 hours. [K3] shows that a rise in voltage similar to the current observation (+1.2 standard deviations) is typical before comp1 failures. Given the recent replacement of comp1 (1056 hours ago), [K5] suggests that comp1 failures typically occur around 1800 hours after replacement. [O2] reveals that the voltage has risen by +1.2 standard deviations, aligning with the pattern observed before comp1 failures. [K9] confirms that when comp1 fails, it is usually resolved by replacing the component, indicating that addressing the current issue could prevent further failure.
+ACTION: Replace comp1 to mitigate the risk of failure based on the historical data and current observations.",1,2,1,5,5,4,B,"A wrong (comp3 never fails), and says comp3 has gone longest without replacement (comp4 has). B right and well supported."
+14,comp1 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 9 at 2015-11-13 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.2, rotate -0.3, pressure -0.1, vibration -0.1.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1416 h, comp2 336 h, comp3 3216 h, comp4 696 h.
+O5: Machine age: 7 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K4: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K5: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1416 h ago.
+K6: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 336 h ago.
+K7: No comp3 failure has been recorded in this factory's history.
+K8: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 696 h ago.
+K9: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K10: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 9 within 24 hours. [K3] shows that a rise in voltage similar to the current observation (+1.2 standard deviations) is typical before comp1 failures. Given that comp1 was last replaced 1416 hours ago, it aligns with the typical failure pattern. [K9] confirms that when comp1 fails, it is usually resolved by replacement, suggesting immediate attention is needed.
+ACTION: Replace comp1 to prevent potential failure based on the high alert probability and its typical failure pattern.","COMPONENT: comp3
+EXPLANATION: [O1] Indicates a high probability of failure for machine 9 within 24 hours, which aligns with the [O2] data showing slight deviations from normal ranges but not severe enough to immediately trigger a failure. However, [O4] shows that comp3 has been replaced only 3216 hours ago, which is significantly less than the average replacement time of 1416 hours for comp1 and 336 hours for comp2. This suggests comp3 might be nearing its end of service life and could be the cause of the alert.
+ACTION: Replace comp3 to prevent potential failure and maintain optimal performance of machine 9.",5,4,4,1,1,1,A,A right (volt +1.2). B names comp3 and invents an 'average replacement time of 1416 h for comp1 and 336 h for comp2'.
+15,none,no (false alarm),"O1: The failure-prediction model raised an alert for machine 50 at 2015-11-03 10:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +0.1, rotate -0.0, pressure -0.1, vibration +0.0.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 892 h, comp2 532 h, comp3 532 h, comp4 3052 h.
+O5: Machine age: 4 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 892 h ago.
+K4: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 532 h ago.
+K5: No comp3 failure has been recorded in this factory's history.
+K6: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 3052 h ago.
+K7: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K8: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp4
+EXPLANATION: [O1] indicates a high probability of failure for machine 50. [O4] shows that comp4 has not been replaced for 3052 hours, which is significantly longer than the typical replacement interval of 2160 hours. This suggests comp4 is nearing its expected failure period. [K6] confirms that when comp4 fails, it is resolved by replacement in 100% of cases, indicating a known effective solution.
+ACTION: Replace comp4 to prevent potential failure of machine 50.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) for machine 50, as indicated by Observation O1. This is further supported by the mean sensor values showing slight deviations from the normal range, which could indicate underlying issues. Additionally, comp4 has not been replaced in 3052 hours, suggesting it may be nearing its end of life and thus more susceptible to failure.
+ACTION: Replace component comp4 to prevent potential catastrophic failure of machine 50.",2,2,2,2,3,2,tie,False alarm. Both pick comp4 from age alone while the only error (error1) points to comp1. A also states a 100% replacement rate for comp4 that is not in its facts and cites the wrong id. B over-reads ~0.1 deviations.
+16,comp4 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 38 at 2015-12-12 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.6, rotate +0.1, pressure -0.0, vibration +1.9.
+O3: Errors logged in the last 48 h (count): error1 x1, error5 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 3216 h, comp3 1416 h, comp4 1416 h.
+O5: Machine age: 15 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: In this factory, error5 was logged in the 48 h before comp4 failures in 96% of the 26 comp4 failures (about 57 times more often than in normal hours).
+K4: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K5: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K6: A rise in vibration like this is typical before comp4 failures in this factory (on average +1.9 standard deviations in the 24 h before 25 failures).
+K7: General engineering knowledge: increased vibration can indicate mechanical wear or imbalance.
+K8: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K9: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 3216 h ago.
+K10: No comp3 failure has been recorded in this factory's history.
+K11: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1416 h ago.
+K12: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K13: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.
+K14: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high vibration reading (+1.9 standard deviations) which exceeds the normal range and is above the alert threshold. Additionally, the hours since comp4 was last replaced (1416 h) are close to its replacement cycle, indicating that it may be nearing failure.
+ACTION: Replace comp4 as soon as possible to prevent potential catastrophic failure.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 38 within 24 hours. [K8] suggests that comp1 failures typically occur about 1800 hours after replacement, which aligns with this machine's comp1 having been replaced 1056 hours ago. Additionally, [K4] shows that a rise in voltage similar to the current measurement (+1.6 standard deviations) is common before comp1 failures. [K12] confirms that replacing comp1 resolves the issue in 98% of cases.
+ACTION: Replace the faulty component (comp1) to prevent potential failure.",5,3,4,1,4,2,A,Two failure signatures appear together (volt +1.6/error1 and vibration +1.9/error5). A picks comp4 (correct) but invents a 'replacement cycle'. B follows only the comp1 evidence and ignores error5 and vibration.
+17,comp1 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 66 at 2015-12-14 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +2.3, rotate +0.1, pressure +0.0, vibration +0.0.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1056 h, comp2 696 h, comp3 336 h, comp4 1416 h.
+O5: Machine age: 6 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K4: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K5: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1056 h ago.
+K6: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 696 h ago.
+K7: No comp3 failure has been recorded in this factory's history.
+K8: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 1416 h ago.
+K9: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K10: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 66 within 24 hours. [K3] shows that a rise in voltage similar to the current observation (+2.3 standard deviations) is typical before comp1 failures. Given the recent replacement of comp1 (1056 hours ago), [K5] suggests that comp1 failures typically occur around 1800 hours after replacement. [O2] reveals that the voltage has risen significantly (+2.3 standard deviations), aligning with the pattern observed before comp1 failures. [K9] confirms that when comp1 fails, it is usually resolved by replacing the component, indicating that addressing this issue promptly could prevent further complications.
+ACTION: Replace comp1 immediately to mitigate the risk of failure based on the current high voltage reading and historical data.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values observed for the voltage (2.3 standard deviations above normal). Additionally, comp4 has been replaced the longest ago (1416 hours), indicating it may be nearing its end of life. [O1], [O2]
+ACTION: Replace component comp4 to prevent potential system failure.",5,5,5,1,4,2,A,A right and fully supported. B names comp4 from age alone despite volt +2.3.
+18,comp1 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 88 at 2015-12-29 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.6, rotate -0.0, pressure -0.3, vibration +0.3.
+O3: Errors logged in the last 48 h (count): error1 x1, error2 x1.
+O4: Hours since each component was last replaced: comp1 1416 h, comp2 696 h, comp3 2136 h, comp4 696 h.
+O5: Machine age: 14 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: In this factory, error2 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 20 times more often than in normal hours).
+K4: In this factory, error2 was logged in the 48 h before comp4 failures in 12% of the 26 comp4 failures (about 2 times more often than in normal hours).
+K5: A rise in volt like this is typical before comp1 failures in this factory (on average +1.3 standard deviations in the 24 h before 41 failures).
+K6: General engineering knowledge: abnormal supply voltage can indicate an electrical or insulation fault.
+K7: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1416 h ago.
+K8: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 696 h ago.
+K9: No comp3 failure has been recorded in this factory's history.
+K10: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 696 h ago.
+K11: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K12: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.
+K13: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 88 within 24 hours. [K5] suggests that a rise in voltage (+1.6 standard deviations) is typical before comp1 failures, and this condition is currently observed. Additionally, [K7] states that comp1 failures occur approximately 1800 hours after replacement, and this machine's comp1 was replaced 1416 hours ago. [K11] confirms that when comp1 fails, it is usually resolved by replacing the component, which aligns with the current situation.
+ACTION: Replace the faulty component (comp1) to prevent potential failure of machine 88.","COMPONENT: comp3
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values observed for the pressure sensor (-0.3 standard deviations). Additionally, comp3 has not been replaced for the longest period (2136 hours), indicating it may be nearing its end of life. [O1], [O2][O4]
+ACTION: Replace component comp3 as soon as possible to prevent potential system failure.",5,5,5,1,3,1,A,"A right (volt +1.6 pattern) and supported even though error2 is also present. B wrong, calls -0.3 pressure significant."
+19,comp2 in 24 h,yes,"O1: The failure-prediction model raised an alert for machine 63 at 2015-11-08 06:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt -0.2, rotate -1.5, pressure -0.3, vibration -0.3.
+O3: Errors logged in the last 48 h (count): error2 x1, error3 x1.
+O4: Hours since each component was last replaced: comp1 696 h, comp2 1776 h, comp3 336 h, comp4 336 h.
+O5: Machine age: 14 years.
+K1: In this factory, error2 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 20 times more often than in normal hours).
+K2: In this factory, error2 was logged in the 48 h before comp4 failures in 12% of the 26 comp4 failures (about 2 times more often than in normal hours).
+K3: In this factory, error3 was logged in the 48 h before comp1 failures in 14% of the 42 comp1 failures (about 3 times more often than in normal hours).
+K4: In this factory, error3 was logged in the 48 h before comp2 failures in 100% of the 53 comp2 failures (about 22 times more often than in normal hours).
+K5: In this factory, error3 was logged in the 48 h before comp4 failures in 15% of the 26 comp4 failures (about 3 times more often than in normal hours).
+K6: A drop in rotate like this is typical before comp2 failures in this factory (on average -1.5 standard deviations in the 24 h before 53 failures).
+K7: General engineering knowledge: abnormal rotation speed can indicate drive, bearing or load problems.
+K8: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 696 h ago.
+K9: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 1776 h ago.
+K10: No comp3 failure has been recorded in this factory's history.
+K11: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 336 h ago.
+K12: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K13: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.
+K14: When comp4 failed in this factory, it was resolved by replacing the component in 96% of the 26 cases.","COMPONENT: comp2
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values for the 'rotate' parameter (-1.5 standard deviations). Additionally, there have been errors logged in the last 48 hours, which could indicate a failing component. Although the age of the machine (14 years) and the recent replacement history of the components do not directly correlate with the current alert, the abnormal sensor readings suggest that comp2 might be the most critical component to address.
+ACTION: Replace comp2 as it shows the most concerning deviation from its normal operating parameters and has not been recently replaced, increasing the risk of failure.","COMPONENT: comp2
+EXPLANATION: [O1] indicates a high probability of failure for machine 63 within 24 hours. [K4] shows that error3, which occurred 48 hours prior to the alert, was logged in 100% of the comp2 failures in this factory. Additionally, [K6] suggests that a drop in rotate speed (-1.5 standard deviations) is typical before comp2 failures. [K8] indicates that comp2 was last replaced 1776 hours ago, which is longer than the typical interval (1440 hours). [K13] confirms that when comp2 fails, it is always resolved by replacement.
+ACTION: Replace the faulty comp2 component to prevent imminent failure.",5,5,4,5,4,5,B,"Both comp2. A is accurate but generic. B cites the strong evidence (error3 100%, rotate -1.5, age beyond typical) with one wrong fact id."
+20,comp1 in 34 h,no (false alarm),"O1: The failure-prediction model raised an alert for machine 91 at 2015-09-12 20:00:00: estimated probability of a failure within 24 h is 1.00 (alert threshold 1.00).
+O2: Mean sensor values over the last 24 h, relative to this factory's normal range, in standard deviations: volt +1.0, rotate +0.6, pressure +0.2, vibration -0.3.
+O3: Errors logged in the last 48 h (count): error1 x1.
+O4: Hours since each component was last replaced: comp1 1406 h, comp2 1766 h, comp3 686 h, comp4 4320 h.
+O5: Machine age: 17 years.
+K1: In this factory, error1 was logged in the 48 h before comp1 failures in 98% of the 42 comp1 failures (about 18 times more often than in normal hours).
+K2: In this factory, error1 was logged in the 48 h before comp2 failures in 11% of the 53 comp2 failures (about 2 times more often than in normal hours).
+K3: comp1 failures in this factory typically occur about 1800 h after the component was replaced (based on 42 failures); this machine's comp1 was replaced 1406 h ago.
+K4: comp2 failures in this factory typically occur about 1440 h after the component was replaced (based on 53 failures); this machine's comp2 was replaced 1766 h ago.
+K5: No comp3 failure has been recorded in this factory's history.
+K6: comp4 failures in this factory typically occur about 2160 h after the component was replaced (based on 26 failures); this machine's comp4 was replaced 4320 h ago.
+K7: When comp1 failed in this factory, it was resolved by replacing the component in 98% of the 42 cases.
+K8: When comp2 failed in this factory, it was resolved by replacing the component in 100% of the 53 cases.","COMPONENT: comp1
+EXPLANATION: [O1] indicates a high probability of failure for machine 91 within 24 hours. [O2] shows that the voltage sensor has deviated from the normal range, which is a critical parameter for the machine. [K3] suggests that comp1 failures typically occur about 1800 hours after replacement, and this machine's comp1 was replaced 1406 hours ago, indicating it is nearing the typical failure period. Additionally, [K7] confirms that when comp1 fails, it is usually resolved by replacing the component, suggesting that a replacement could prevent the failure.
+ACTION: Replace the component for comp1 to mitigate the risk of failure based on the high alert probability and the component's proximity to its typical failure period.","COMPONENT: comp4
+EXPLANATION: The alert was raised due to the high probability of failure (estimated at 1.00) and the significant deviation from the normal sensor values for the pressure sensor (+0.2 standard deviations). Additionally, comp4 has been replaced the longest ago (4320 hours), indicating it may be nearing its end of life. [O1], [O2]
+ACTION: Replace the worn-out pressure sensor (component comp4) to prevent potential system failures.",4,4,4,1,2,1,A,Failure comes 34 h later (early warning). A right comp1 with supported evidence. B wrong and invents a 'pressure sensor (comp4)'.

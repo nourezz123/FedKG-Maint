@@ -1,0 +1,6 @@
+comparison,scope,n_seeds,mean_A,mean_B,diff (A-B),cohen_dz,p_ttest,p_wilcoxon,p_holm,significant (Holm < 0.05)
+no_errors vs all features,held-out,5,0.407,0.985,-0.577,-46.311,0.0,0.0625,0.0,yes
+no_maintenance vs all features,held-out,5,0.979,0.985,-0.006,-2.563,0.0046,0.0625,0.0046,yes
+no_sensors vs all features,held-out,5,0.785,0.985,-0.2,-16.215,0.0,0.0625,0.0,yes
+only_errors vs all features,held-out,5,0.721,0.985,-0.263,-13.743,0.0,0.0625,0.0,yes
+only_sensors vs all features,held-out,5,0.254,0.985,-0.73,-67.378,0.0,0.0625,0.0,yes

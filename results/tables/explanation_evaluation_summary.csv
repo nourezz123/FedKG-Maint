@@ -1,0 +1,18 @@
+,no_kg,no_kg_free,no_kg_forced,with_kg
+answer could be parsed,100% (94-100),100% (94-100),100% (94-100),100% (94-100)
+said unknown,100% (94-100),100% (94-100),0% (-0-6),0% (-0-6)
+correct component (true alerts),0% (0-7),0% (0-7),51% (38-64),95% (85-98)
+invalid citation,0% (-0-6),0% (-0-6),0% (-0-6),0% (-0-6)
+ungrounded number,0% (-0-6),50% (38-62),3% (1-11),0% (-0-6)
+invented cause or part,28% (19-41),30% (20-43),0% (-0-6),0% (-0-6)
+cited fact does not mention the claim (any reason),15% (8-26),0% (-0-6),2% (0-9),60% (47-71)
+"   of which: claim is true, only the fact id is wrong",15% (8-26),0% (-0-6),2% (0-9),60% (47-71)
+   of which: no provided fact supports the claim,0% (-0-6),0% (-0-6),0% (-0-6),0% (-0-6)
+misattributed to general knowledge,0% (-0-6),0% (-0-6),0% (-0-6),3% (1-11)
+names an impossible component,0% (-0-6),0% (-0-6),25% (16-37),0% (-0-6)
+FAITHFUL (basic),72% (59-81),38% (27-51),72% (59-81),97% (89-99)
+FAITHFUL (content: every claim supported by some fact),72% (59-81),38% (27-51),72% (59-81),97% (89-99)
+FAITHFUL (strict: also right fact ids),58% (46-70),38% (27-51),72% (59-81),38% (27-51)
+correct AND content-faithful (true alerts),0% (0-7),0% (0-7),51% (38-64),91% (80-96)
+correct AND strictly faithful (true alerts),0% (0-7),0% (0-7),51% (38-64),31% (20-44)
+mean citations per answer,3.4,0.2,0.9,4.3

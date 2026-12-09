@@ -1,0 +1,7 @@
+features,n_features,held-out PR-AUC,held-out F1,clients PR-AUC,seeds
+All 14 features (FedAvg),14,0.985 ± 0.002,0.955 ± 0.005,0.988 ± 0.008,5
+no_errors,9,0.407 ± 0.012,0.470 ± 0.009,0.434 ± 0.027,5
+no_maintenance,10,0.979 ± 0.003,0.925 ± 0.002,0.970 ± 0.007,5
+no_sensors,10,0.785 ± 0.011,0.725 ± 0.010,0.755 ± 0.014,5
+only_errors,5,0.721 ± 0.019,0.638 ± 0.007,0.701 ± 0.017,5
+only_sensors,4,0.254 ± 0.011,0.347 ± 0.010,0.285 ± 0.024,5

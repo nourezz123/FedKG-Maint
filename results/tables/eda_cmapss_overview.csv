@@ -1,0 +1,5 @@
+subset,train_rows,train_engines,test_rows,test_engines,min_life,mean_life,max_life,missing_values,duplicate_rows
+FD001,20631,100,13096,100,128,206.3,362,0,0
+FD002,53759,260,33991,259,128,206.8,378,0,0
+FD003,24720,100,16596,100,145,247.2,525,0,0
+FD004,61249,249,41214,248,128,246.0,543,0,0

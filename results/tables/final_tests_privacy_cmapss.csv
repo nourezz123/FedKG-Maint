@@ -1,0 +1,9 @@
+comparison,scope,n_seeds,mean_A,mean_B,diff (A-B),cohen_dz,p_ttest,p_wilcoxon,p_holm,significant (Holm < 0.05)
+DP sigma=0.5 vs No DP,held-out,5,32.884,30.143,2.741,2.249,0.0073,0.0625,0.03,yes
+DP sigma=1.0 vs No DP,held-out,5,34.537,30.143,4.394,4.638,0.0005,0.0625,0.0039,yes
+DP sigma=2.0 vs No DP,held-out,5,34.419,30.143,4.277,4.474,0.0006,0.0625,0.0039,yes
+DP sigma=4.0 vs No DP,held-out,5,34.254,30.143,4.111,4.397,0.0006,0.0625,0.0039,yes
+Clip only vs No DP (fixed rounds),held-out,5,30.276,30.271,0.006,0.005,0.9924,0.8125,0.9924,no
+DP sigma=1.0 vs sigma=0.5,held-out,5,34.537,32.884,1.653,1.164,0.0599,0.125,0.1798,no
+DP sigma=4.0 vs sigma=1.0,held-out,5,34.254,34.537,-0.283,-2.379,0.006,0.0625,0.03,yes
+DP sigma=1.0 vs Local-only,held-out,5,34.537,33.734,0.803,1.012,0.0863,0.125,0.1798,no

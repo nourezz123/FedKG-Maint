@@ -1,0 +1,9 @@
+comparison,scope,n_seeds,mean_A,mean_B,diff (A-B),cohen_dz,p_ttest,p_wilcoxon,p_holm,significant (Holm < 0.05)
+FedAvg vs Local-only,held-out,5,30.157,33.734,-3.577,-5.382,0.0003,0.0625,0.0017,yes
+FedAvg vs Centralized,held-out,5,30.157,29.058,1.099,1.75,0.0174,0.0625,0.0521,no
+FedProx (mu=0.01) vs FedAvg,held-out,5,30.749,30.157,0.592,0.62,0.2376,0.1875,0.325,no
+FedProx (mu=0.1) vs FedAvg,held-out,5,34.228,30.157,4.071,6.969,0.0001,0.0625,0.0008,yes
+FedAvg vs Local-only,clients,5,20.938,19.41,1.528,4.064,0.0008,0.0625,0.0041,yes
+FedAvg vs Centralized,clients,5,20.938,19.346,1.592,2.488,0.0051,0.0625,0.0204,yes
+FedAvg+FT vs FedAvg,clients,5,19.107,20.938,-1.831,-5.585,0.0002,0.0625,0.0017,yes
+FedAvg+FT vs Local-only,clients,5,19.107,19.41,-0.303,-0.765,0.1625,0.1875,0.325,no

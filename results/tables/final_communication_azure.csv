@@ -1,0 +1,5 @@
+Azure,best_round,rounds_run,comm_mb_to_best,comm_mb_total
+FedAvg,15.6,21.6,20.9,29.0
+FedAvg+FT,15.6,21.6,20.9,29.0
+FedProx (mu=0.01),27.6,32.8,37.0,44.0
+FedProx (mu=0.1),33.2,36.2,44.5,48.5

@@ -1,0 +1,6 @@
+round,val_rmse,comm_mb,config,seed
+1,21.197032237163814,1.340952,No DP (early stop),0
+2,18.30220992302487,2.681904,No DP (early stop),0
+3,17.40289276858643,4.022856,No DP (early stop),0
+1,23.01753254038298,DP sigma=1.0,0
+2,20.98345305049848,DP sigma=1.0,0

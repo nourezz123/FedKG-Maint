@@ -1,0 +1,7 @@
+,correct,of,accuracy %
+Majority class (always the most frequent component),28,55,50.9
+"Graph rule, no LLM",50,55,90.9
+"LLM, condition no_kg",0,55,0.0
+"LLM, condition with_kg",52,55,94.5
+"LLM, condition no_kg_free",0,55,0.0
+"LLM, condition no_kg_forced",28,55,50.9

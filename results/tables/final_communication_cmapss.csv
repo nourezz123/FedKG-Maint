@@ -1,0 +1,5 @@
+C-MAPSS,best_round,rounds_run,comm_mb_to_best,comm_mb_total
+FedAvg,5.6,15.6,7.5,20.9
+FedAvg+FT,5.6,15.6,7.5,20.9
+FedProx (mu=0.01),27.6,37.6,37.0,50.4
+FedProx (mu=0.1),49.8,56.4,66.8,75.6
